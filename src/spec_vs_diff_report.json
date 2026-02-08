@@ -1,0 +1,76 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T11:12:55.322Z",
+  "summary": "Diff adds a React + Tailwind marketing site skeleton with TanStack Router routes (Home/About/Courses/Contact), shared SiteLayout (Header/Footer), neon-on-dark theme tokens, scroll-reveal animation helper, and WhatsApp-based enquiry form UI. However, the diff also introduces Internet Identity/auth-related hooks (a stated non-goal), and some explicit content/UX requirements cannot be verified from the provided excerpts (notably per-page implementations).",
+  "missing_requirements": [
+    {
+      "id": "REQ-8",
+      "requirement": "Dance Styles grid must use an icon/illustration per style (matching the requested neon-outline icon set) and include hover micro-interactions.",
+      "reason": "The grid renders a generic emoji (💃) for every style rather than distinct icons/illustrations per item, and does not reference the provided icon sprite asset.",
+      "evidence": [
+        "frontend/src/components/sections/DanceStylesGrid.tsx"
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "requirement": "Footer must include the exact line “Designed for performance & growth” and a suitable copyright notice for the site.",
+      "reason": "Footer shows a different copyright/attribution line (“© 2026. Built with … caffeine.ai”) and the required phrase is not confirmed in the visible portion (truncated right after “Designed”).",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Internet Identity authentication hooks/context and actor creation logic tied to identity.",
+      "reason": "BuildRequest explicitly lists Internet Identity authentication as a non-goal, yet the diff adds `useInternetIdentity` and `useActor` implementing AuthClient/identity-based actor creation.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts",
+        "frontend/src/hooks/useActor.ts"
+      ]
+    },
+    {
+      "description": "Footer attribution/link to caffeine.ai (‘Built with … caffeine.ai’).",
+      "reason": "Not requested in the BuildRequest footer requirements; may conflict with the required footer copy (including the exact phrase).",
+      "evidence": [
+        "frontend/src/components/layout/Footer.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.74,
+  "changed_files": [
+    "all_files_summary.json",
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.css",
+    "frontend/index.html",
+    "frontend/src/App.tsx",
+    "frontend/src/components/contact/EnquiryWhatsAppForm.tsx",
+    "frontend/src/components/layout/Footer.tsx",
+    "frontend/src/components/layout/Header.tsx",
+    "frontend/src/components/layout/SiteLayout.tsx",
+    "frontend/src/components/motion/Reveal.tsx",
+    "frontend/src/components/sections/AboutTeaser.tsx",
+    "frontend/src/components/sections/CTABand.tsx",
+    "frontend/src/components/sections/DanceStylesGrid.tsx",
+    "frontend/src/components/sections/FeaturesBenefits.tsx",
+    "frontend/src/components/sections/HomeHero.tsx",
+    "frontend/src/components/sections/Services.tsx",
+    "frontend/src/components/sections/SocialProof.tsx",
+    "frontend/src/hooks/useActor.ts",
+    "frontend/src/hooks/useDocumentMeta.ts",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/hooks/useScrollReveal.ts",
+    "frontend/src/index.css",
+    "frontend/src/lib/cta.ts",
+    "frontend/src/main.tsx",
+    "frontend/src/pages/AboutPage.tsx",
+    "frontend/src/pages/ContactPage.tsx",
+    "frontend/src/pages/CoursesPage.tsx",
+    "frontend/src/pages/HomePage.tsx",
+    "frontend/tailwind.config.js",
+    "project_state.json"
+  ]
+}

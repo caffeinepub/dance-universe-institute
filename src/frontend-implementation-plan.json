@@ -1,0 +1,419 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Dance Universe Institute conversion-focused website (React + Tailwind)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Implement 4 routed pages (Home, About Us, Courses, Contact Us) with shared header/footer and no Gallery anywhere.",
+      "acceptanceCriteria": [
+        "Site has 4 accessible routes/pages: Home, About Us, Courses, Contact Us.",
+        "No Gallery page and no Gallery section is rendered anywhere.",
+        "Header navigation links correctly route/scroll to the intended pages.",
+        "Footer appears on all pages and includes contact info + social icons."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app shell with React Router routes for Home, About Us, Courses, and Contact Us; wrap all routes in a shared layout that renders the consistent header and footer. Ensure there is no Gallery route/section. Use shadcn-ui primitives (e.g., Button) for consistent CTA styling; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout component that renders Header + main content + Footer for all pages. Use shadcn-ui where helpful for layout primitives; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "create",
+          "description": "Create a responsive header with brand/logo, top-level nav links to the 4 pages, and a primary CTA. Wire nav to routes and support in-page anchor scroll where appropriate (e.g., jump to Courses section). Use shadcn-ui Button (and optional Sheet for mobile menu) to speed up responsive navigation; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "create",
+          "description": "Create a shared footer component (wired site-wide) that will later be filled with required contact info + social icons per REQ-13. Use shadcn-ui components for consistent styling if appropriate; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home page container and wire in the required sections (implemented in dedicated section components). Ensure no Gallery section exists. Use shadcn-ui Cards where appropriate for section blocks; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "create",
+          "description": "Create the About Us page container and wire required story/milestones content. Ensure no Gallery section exists. Use shadcn-ui Cards for milestones if helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CoursesPage.tsx",
+          "operation": "create",
+          "description": "Create the Courses page container and wire the courses/batches cards and CTAs. Use shadcn-ui Card/Badge/Button where helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create the Contact Us page container and wire the address, contact links, map embed, and WhatsApp-based enquiry form UI. Use shadcn-ui form primitives for accessible inputs/buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/main.tsx",
+          "operation": "modify",
+          "description": "Remove Internet Identity wrapper from the React root to avoid introducing authentication flows not requested; keep only the minimal providers needed for the marketing site."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Apply a consistent dark/charcoal + neon (red/purple/gold) premium theme with mobile-first, accessible typography and contrast.",
+      "acceptanceCriteria": [
+        "All pages use a consistent dark/charcoal theme with neon accent colors (red/purple/gold) and clear visual hierarchy.",
+        "Mobile layouts are readable and usable without horizontal scrolling.",
+        "Text/interactive elements have sufficient contrast and visible focus states."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Define global Tailwind layers and theme CSS variables for a dark/charcoal base and neon accents (red/purple/gold), including accessible focus styles and typography defaults. Ensure consistent styling across all pages."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend Tailwind theme tokens to support the neon accent palette and any custom animations/gradients needed for the premium energetic look while keeping mobile-first constraints."
+        },
+        {
+          "path": "frontend/src/components/layout/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Apply consistent page background, max-width container behavior, and spacing rules so all pages share the same dark/neon look-and-feel."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Add subtle, performant motion (hover states, micro-interactions, scroll-reveal section entrances) optimized for mobile.",
+      "acceptanceCriteria": [
+        "Primary interactive elements (nav links, CTAs, cards) have hover/active states.",
+        "Key sections animate into view on scroll without jank.",
+        "No heavy/auto-playing video is required; the hero can use a “motion video style” visual treatment via imagery/overlays."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useScrollReveal.ts",
+          "operation": "create",
+          "description": "Implement a lightweight IntersectionObserver-based hook to apply scroll-reveal behavior to sections without adding heavy dependencies."
+        },
+        {
+          "path": "frontend/src/components/motion/Reveal.tsx",
+          "operation": "create",
+          "description": "Create a small wrapper component that uses useScrollReveal to add enter animations via Tailwind classes for section entrances."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Add subtle hover/active/focus micro-interactions for nav links and primary CTA button using Tailwind utilities (and shadcn-ui Button states where used); verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/DanceStylesGrid.tsx",
+          "operation": "create",
+          "description": "Implement hover micro-animations on style cards/icons and ensure transitions are smooth on mobile. Use shadcn-ui Card for consistent interactive surfaces; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Build the Home page sections with energetic, trust-driven copy and founder spotlight references.",
+      "acceptanceCriteria": [
+        "Home page includes: Hero, About teaser with founder spotlight, Dance Styles grid, Features/Benefits, Services, Social Proof, and at least one mid-page CTA band.",
+        "Copy references: “Dance Universe Institute”, founder “Mr. Sagar Hanuman Alchetti”, established 2008, and “10+ years” experience (or equivalent wording)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Compose the Home page using dedicated section components: Hero, About teaser/founder spotlight, Dance Styles grid, Features & Benefits, Services, Social Proof, and CTA band. Ensure copy includes institute name, founder name, established 2008, and 10+ years experience."
+        },
+        {
+          "path": "frontend/src/components/sections/HomeHero.tsx",
+          "operation": "create",
+          "description": "Create the Home hero section container (headline/subtext/CTAs) and wire in the generated hero background image visual treatment per REQ-5."
+        },
+        {
+          "path": "frontend/src/components/sections/AboutTeaser.tsx",
+          "operation": "create",
+          "description": "Create an About teaser section featuring founder spotlight for Mr. Sagar Hanuman Alchetti and trust-driven highlights (since 2008 / 10+ years / choreography services). Use shadcn-ui Card for the spotlight block; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/FeaturesBenefits.tsx",
+          "operation": "create",
+          "description": "Create the Features & Benefits section with icon + short copy entries as required (wired on Home). Use shadcn-ui Card for feature tiles if helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/Services.tsx",
+          "operation": "create",
+          "description": "Create the Services section with icon + short copy entries as required (wired on Home). Use shadcn-ui Card for service tiles if helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/SocialProof.tsx",
+          "operation": "create",
+          "description": "Create a stats/testimonial-style Social Proof section with theme-consistent cards showing proof points (since 2008, community trust, happy students/parents, regional connectivity). Use shadcn-ui Card/Badge; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/CTABand.tsx",
+          "operation": "create",
+          "description": "Create a mid-page CTA band that drives users to Courses and/or Contact and reuses the same link-based CTAs (call/WhatsApp/enroll). Use shadcn-ui Button for primary/secondary CTAs; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Implement the Home hero with required headline/subtext, three CTA buttons, and dance-themed neon-styled image background.",
+      "acceptanceCriteria": [
+        "Hero includes headline + supporting subtext referencing 10+ years.",
+        "Hero includes 3 CTAs: Call Now, WhatsApp Enquiry, Enroll Now.",
+        "Hero uses a dance-themed background image with dark + neon styling and readable overlay text."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/HomeHero.tsx",
+          "operation": "modify",
+          "description": "Implement hero headline similar to “Step Into Confidence. Dance Into Excellence.” plus subtext referencing 10+ years, render 3 prominent CTA buttons, and apply readable overlay treatment over the generated background image at frontend/public/assets/generated/hero-bg.dim_1920x1080.png. Use shadcn-ui Button for CTAs; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Render the institute brand using the generated logo asset at frontend/public/assets/generated/du-logo.dim_512x512.png (logo mark + brand name), ensuring it appears consistently on all pages."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Wire conversion CTAs as link actions only (tel/WhatsApp deep links) and ensure Enroll Now navigates to Courses content.",
+      "acceptanceCriteria": [
+        "Call Now button opens the device dialer using tel:+918983984999.",
+        "WhatsApp Enquiry button opens WhatsApp chat for +918983984999 with a prefilled enquiry message.",
+        "No enquiry submissions are stored in the backend canister.",
+        "Enroll Now leads the user to Courses content (scroll/jump/nav)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/lib/cta.ts",
+          "operation": "create",
+          "description": "Create shared helpers/constants for tel: links, WhatsApp deep link construction (including URL-encoding), and a default prefilled message referencing Dance Universe Institute."
+        },
+        {
+          "path": "frontend/src/components/sections/HomeHero.tsx",
+          "operation": "modify",
+          "description": "Wire Call Now to tel:+918983984999, WhatsApp Enquiry to a deep link to +91 8983984999 with a prefilled Dance Universe Institute message, and Enroll Now to navigate/scroll to Courses content (e.g., route to Courses and jump to the batches section). Use shadcn-ui Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/layout/Header.tsx",
+          "operation": "modify",
+          "description": "Ensure the primary CTA in the header uses the same link-based behavior (tel/WhatsApp or enroll navigation) and does not submit/store any data. Use shadcn-ui Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/CoursesPage.tsx",
+          "operation": "modify",
+          "description": "Add a stable anchor target (e.g., a section id for the batches area) so Enroll Now can reliably scroll/jump to Courses content."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create an About Us page with institute story, founder spotlight, and milestone/highlight trust layout.",
+      "acceptanceCriteria": [
+        "About Us page mentions established year (2008) and founder name as provided.",
+        "About Us page includes at least 3 credibility highlights (experience, community trust, choreography services)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Implement About Us content: institute story, founder spotlight for Mr. Sagar Hanuman Alchetti, established 2008, and regional popularity in Ahmednagar/Ahilyanagar, plus professional choreography services. Use a milestone/highlights layout (cards/timeline) consistent with the theme. Use shadcn-ui Card/Badge for milestones; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/Milestones.tsx",
+          "operation": "create",
+          "description": "Create a reusable milestones/highlights section component for About Us (and optionally Home teaser) to present credibility points in a trust-focused layout. Use shadcn-ui Card; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Render a responsive Dance Styles grid (exactly 20 styles) with icons/illustrations and hover micro-animations.",
+      "acceptanceCriteria": [
+        "Dance Styles grid renders all listed styles and is responsive (1–2 columns on mobile, more on larger screens).",
+        "Each style is represented by an icon/illustration and has a hover micro-interaction."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/DanceStylesGrid.tsx",
+          "operation": "modify",
+          "description": "Implement the full list of exactly 20 dance styles and render them in a responsive grid with per-item icon/illustration and hover micro-interactions. Use the generated sprite asset at frontend/public/assets/generated/dance-style-icons-sprite.dim_2048x2048.png to supply consistent neon-outline icons (map each style to a sprite position). Use shadcn-ui Card for style tiles if helpful; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Include the Dance Styles grid section on the Home page in the required position/order and ensure it participates in scroll-reveal motion."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Implement Courses page with card-based Courses & Batches, timing badges, urgency copy, and prominent enrol/WhatsApp CTA.",
+      "acceptanceCriteria": [
+        "Courses page shows both Weekdays and Weekends batch cards with the specified times.",
+        "Courses page includes visible “New Batch Starting” highlight and “Limited seats” urgency text.",
+        "At least one CTA on Courses opens WhatsApp or navigates to Contact."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/CoursesPage.tsx",
+          "operation": "modify",
+          "description": "Build the Courses & Batches card layout: Weekdays Kids Batch 6:00–7:00 PM; Weekends Kids Batch 6:00–7:30 PM; add timing badges, “New Batch Starting” highlight, and “Limited seats” urgency copy. Add a prominent WhatsApp enquiry CTA and/or link to Contact. Use shadcn-ui Card/Badge/Button; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/sections/CourseBatches.tsx",
+          "operation": "create",
+          "description": "Create a dedicated section component to render batch cards with consistent styling and reusable CTA buttons. Use shadcn-ui components for cards/badges/buttons; verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Add Features & Benefits and Services sections with icons and required bullet items, clearly separated.",
+      "acceptanceCriteria": [
+        "All listed Features & Benefits are present with icon + short copy.",
+        "All listed Services are present and clearly separated from Features & Benefits."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/FeaturesBenefits.tsx",
+          "operation": "modify",
+          "description": "Ensure Features & Benefits includes all required items (Regular exercise & stage showcases; Child personality development; Meditation & mindfulness; Confidence building; Ethical & transparent teaching; Parent satisfaction focus) with icons and short copy."
+        },
+        {
+          "path": "frontend/src/components/sections/Services.tsx",
+          "operation": "modify",
+          "description": "Ensure Services includes all required items (Regular Dance Classes; Kids Dance Programs; Women-focused Dance Classes; Choreography Services (Events, Schools, Functions); Meditation & Fitness Sessions) with icons and short copy, visually distinct from Features."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire both Features & Benefits and Services sections into the Home page and ensure they use consistent iconography and spacing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Implement Social Proof section with trust points (since 2008, community trust, etc.) in a distinct stats/cards layout.",
+      "acceptanceCriteria": [
+        "Social Proof section includes at least 3 proof points including “since 2008” and “community trust”.",
+        "Section uses a visually distinct layout (stats/cards) consistent with the site theme."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/sections/SocialProof.tsx",
+          "operation": "modify",
+          "description": "Implement a stats/testimonial-style layout that highlights experience since 2008, happy students/parents, community trust, and regional connectivity in Ahmednagar/Ahilyanagar, consistent with the dark/neon theme."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Place the Social Proof section on Home and ensure it scroll-reveals smoothly and remains readable on mobile."
+        }
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "summary": "Build Contact page with full address, phone/email links, WhatsApp CTAs, Google Maps embed, and WhatsApp-triggered enquiry form (no storage).",
+      "acceptanceCriteria": [
+        "Contact page shows the full address exactly as provided.",
+        "Contact page includes tel: links for both numbers and a WhatsApp deep link for enquiries.",
+        "A Google Maps embed is present and points to the provided address via a query/embed URL.",
+        "Enquiry form submission opens WhatsApp with a message that includes user-entered fields; no backend storage is used."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Render the address exactly as: “Basement of Keshar Villa, Sadhana Society, Professor Chowk, Savedi, Ahilyanagar – 414003”; include click-to-call links for +91 8983984999 and +91 9637139552; show both emails danceuniversal.studio@gmail.com and sagaralchetti@gmail.com; add a WhatsApp deep link CTA; embed Google Maps via an iframe pointing to the address query."
+        },
+        {
+          "path": "frontend/src/components/contact/EnquiryWhatsAppForm.tsx",
+          "operation": "create",
+          "description": "Create an enquiry form UI (name/phone/message or similar fields) that, on submit, opens WhatsApp with a prefilled message that includes the user-entered fields. Do not send/store submissions anywhere. Use shadcn-ui Input/Textarea/Button for accessible form controls; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/lib/cta.ts",
+          "operation": "modify",
+          "description": "Add helper to build a WhatsApp message including enquiry form fields, ensuring proper encoding and consistent institute references."
+        }
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "summary": "Implement footer with contact info, required social icons/links, copyright, and the exact growth line.",
+      "acceptanceCriteria": [
+        "Footer includes all listed social icons/labels and the exact phrase “Designed for performance & growth”.",
+        "Footer displays at least one phone number and one email address.",
+        "Social links do not break the app (placeholders allowed)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/layout/Footer.tsx",
+          "operation": "modify",
+          "description": "Add footer contact info (at least one phone + one email) and social icon links for Facebook, Instagram, YouTube, LinkedIn, Telegram, Twitter (X) using safe placeholder URLs. Include copyright notice and the exact line “Designed for performance & growth”. Use shadcn-ui Button variants or simple accessible links for icon buttons; verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/social/SocialLinks.tsx",
+          "operation": "create",
+          "description": "Create a small social links component that renders the required set of icons/labels with accessible link text and safe placeholder hrefs (replaceable later)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Add SEO/performance/accessibility basics: semantic headings, per-page title/meta description, optimized images, and keyboard/focus support.",
+      "acceptanceCriteria": [
+        "Each page has a unique, meaningful document title and a meta description.",
+        "Pages use semantic headings with a single H1 per page.",
+        "Site is keyboard navigable and has visible focus indicators."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a default meta description tag (to be updated per route at runtime) and ensure base HTML semantics remain correct (lang, viewport)."
+        },
+        {
+          "path": "frontend/src/hooks/useDocumentMeta.ts",
+          "operation": "create",
+          "description": "Create a small hook to set document.title and update/insert a meta description tag per page without adding heavy dependencies."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Apply a single H1 and meaningful H2 structure; call useDocumentMeta with a unique title + meta description for Home."
+        },
+        {
+          "path": "frontend/src/pages/AboutPage.tsx",
+          "operation": "modify",
+          "description": "Apply a single H1 and meaningful H2 structure; call useDocumentMeta with a unique title + meta description for About Us."
+        },
+        {
+          "path": "frontend/src/pages/CoursesPage.tsx",
+          "operation": "modify",
+          "description": "Apply a single H1 and meaningful H2 structure; call useDocumentMeta with a unique title + meta description for Courses."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Apply a single H1 and meaningful H2 structure; call useDocumentMeta with a unique title + meta description for Contact Us."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Ensure visible focus states across interactive elements and confirm keyboard navigation styling is consistent with the neon theme (no focus removal)."
+        }
+      ]
+    }
+  ]
+}

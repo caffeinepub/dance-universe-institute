@@ -1,0 +1,317 @@
+{
+  "kind": "build_request",
+  "title": "Dance Universe Institute conversion-focused website (React + Tailwind)",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Create a 4-page website for “Dance Universe Institute” with top-level navigation and routes: Home, About Us, Courses, Contact Us (no Gallery page/section). Include a consistent header (logo/brand name + nav + primary CTA) and a footer shared across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "dont need to include gallery section, just include home,about us,courses and contact us"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Site has 4 accessible routes/pages: Home, About Us, Courses, Contact Us.",
+        "No Gallery page and no Gallery section is rendered anywhere.",
+        "Header navigation links correctly route/scroll to the intended pages.",
+        "Footer appears on all pages and includes contact info + social icons."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Apply a modern, premium, energetic visual theme using a dark/charcoal base with vibrant neon accents (red/purple/gold), mobile-first layout, and accessible typography/contrast. Keep styling consistent across all pages.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "Modern, premium & energetic look",
+          "Dark + vibrant theme (black / charcoal base with neon accents like red, purple, gold)",
+          "proceed with a React + Tailwind CSS"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All pages use a consistent dark/charcoal theme with neon accent colors (red/purple/gold) and clear visual hierarchy.",
+        "Mobile layouts are readable and usable without horizontal scrolling.",
+        "Text/interactive elements have sufficient contrast and visible focus states."
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "text": "Implement subtle motion-based UI across the site (hover effects, button micro-interactions, and scroll-reveal animations for section entrances) while keeping performance fast on mobile.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Motion-based UI: subtle animations, hover effects, scroll reveals",
+          "Mobile-first, fast loading"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Primary interactive elements (nav links, CTAs, cards) have hover/active states.",
+        "Key sections animate into view on scroll without jank.",
+        "No heavy/auto-playing video is required; the hero can use a “motion video style” visual treatment via imagery/overlays."
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "text": "Build the Home page with the following sections and copy tone (energetic, inspiring, trust-driven, family-friendly yet professional): Hero, About teaser/founder spotlight, Dance Styles grid, Features & Benefits, Services, Social Proof, and a strong CTA band leading to Contact/Courses.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "🧠 Tone & Copy Style\n\nEnergetic\n\nInspiring\n\nTrust-driven\n\nFamily-friendly yet professional",
+          "📐 Website Structure (Mandatory)",
+          "Build trust & credibility",
+          "Increase enquiries & WhatsApp leads"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Home page includes: Hero, About teaser with founder spotlight, Dance Styles grid, Features/Benefits, Services, Social Proof, and at least one mid-page CTA band.",
+        "Copy references: “Dance Universe Institute”, founder “Mr. Sagar Hanuman Alchetti”, established 2008, and “10+ years” experience (or equivalent wording)."
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "text": "Hero section: Use a strong headline similar to “Step Into Confidence. Dance Into Excellence.” with subtext mentioning 10+ years of excellence. Add three prominent CTA buttons: Call Now, WhatsApp Enquiry, Enroll Now. Use a dance-themed hero background visual (image-based) with an energetic neon treatment.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Powerful headline like:\n“Step Into Confidence. Dance Into Excellence.”",
+          "Subtext highlighting 10+ years of excellence",
+          "CTA buttons:\n\n📞 Call Now\n\n💬 WhatsApp Enquiry\n\n📝 Enroll Now",
+          "Background: dance visuals / motion video style layout"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Hero includes headline + supporting subtext referencing 10+ years.",
+        "Hero includes 3 CTAs: Call Now, WhatsApp Enquiry, Enroll Now.",
+        "Hero uses a dance-themed background image with dark + neon styling and readable overlay text."
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "text": "Implement conversion-focused CTA behavior using link actions only (no backend storage):\n- Call Now uses tel:+918983984999 (and optionally present the second number +919637139552 elsewhere).\n- WhatsApp Enquiry opens WhatsApp using a deep link to +91 8983984999 with a prefilled message referencing Dance Universe Institute.\n- Enroll Now scrolls or navigates to the Courses page/section (and/or Contact form).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "Increase enquiries & WhatsApp leads",
+          "Phone Numbers:\n+91 8983984999\n+91 9637139552",
+          "2.simply sent as WhatsApp/phone link actions without storing data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Call Now button opens the device dialer using tel:+918983984999.",
+        "WhatsApp Enquiry button opens WhatsApp chat for +918983984999 with a prefilled enquiry message.",
+        "No enquiry submissions are stored in the backend canister.",
+        "Enroll Now leads the user to Courses content (scroll/jump/nav)."
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "text": "About Us page: Present the institute story and founder spotlight for “Mr. Sagar Hanuman Alchetti”, emphasizing experience since 2008, popularity in Ahmednagar/Ahilyanagar, and professional choreography services. Include a trust-focused layout with milestones/highlights.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "2️⃣ About Section\n\nStory of Dance Universal Institute\n\nFounder spotlight: Sagar Alchetti\n\nEmphasize:\n\n10+ years experience\n\nPopular dance institute in Ahmednagar\n\nProfessional choreography services",
+          "Established: 2008"
+        ]
+      },
+      "acceptanceCriteria": [
+        "About Us page mentions established year (2008) and founder name as provided.",
+        "About Us page includes at least 3 credibility highlights (experience, community trust, choreography services)."
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "text": "Dance Styles section (on Home and/or About): Render a responsive grid of dance styles with an icon/illustration per item and micro-animations on hover. Include exactly these styles: Bollywood, Freestyle, Hip Hop, Contemporary, Classical, Semi-Classical, Folk, Garba & Dandia, Salsa & Latin, Jazz, Break Dance, Locking & Popping, Krumping, B-Boying, Acrobatic Dance, Tap Dance, Ballroom, Rajasthani, Western Dance, Meditation Dance.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "3️⃣ Dance Styles Section (Grid Layout)\n\nInclude icons + micro-animations for each:\n\nBollywood\n\nFreestyle\n\nHip Hop\n\nContemporary\n\nClassical\n\nSemi-Classical\n\nFolk\n\nGarba & Dandia\n\nSalsa & Latin\n\nJazz\n\nBreak Dance\n\nLocking & Popping\n\nKrumping\n\nB-Boying\n\nAcrobatic Dance\n\nTap Dance\n\nBallroom\n\nRajasthani\n\nWestern Dance\n\nMeditation Dance"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Dance Styles grid renders all listed styles and is responsive (1–2 columns on mobile, more on larger screens).",
+        "Each style is represented by an icon/illustration and has a hover micro-interaction."
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "text": "Courses page: Implement card-based “Courses & Batches” layout with timing badges:\n- Weekdays: Kids Batch 6:00 – 7:00 PM\n- Weekends: Kids Batch 6:00 – 7:30 PM\nInclude “Limited seats” urgency and a clear “New Batch Starting” highlight. Provide a prominent Enroll/WhatsApp CTA on this page.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "4️⃣ Courses & Batches\n\nCard-based layout with timing badges:\n\nWeekdays\n\nKids Batch: 6:00 – 7:00 PM\n\nWeekends\n\nKids Batch: 6:00 – 7:30 PM\n\nInclude:\n\nLimited seats urgency\n\n“New Batch Starting” highlight"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Courses page shows both Weekdays and Weekends batch cards with the specified times.",
+        "Courses page includes visible “New Batch Starting” highlight and “Limited seats” urgency text.",
+        "At least one CTA on Courses opens WhatsApp or navigates to Contact."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Home (and/or About) page: Add “Features & Benefits” and “Services” sections using icons and short copy. Features must include: Regular exercise & stage showcases; Child personality development; Meditation & mindfulness; Confidence building; Ethical & transparent teaching; Parent satisfaction focus. Services must include: Regular Dance Classes; Kids Dance Programs; Women-focused Dance Classes; Choreography Services (Events, Schools, Functions); Meditation & Fitness Sessions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "5️⃣ Features & Benefits\n\nUse icons and short copy:\n\nRegular exercise & stage showcases\n\nChild personality development\n\nMeditation & mindfulness\n\nConfidence building\n\nEthical & transparent teaching\n\nParent satisfaction focus\n\n6️⃣ Services Section\n\nRegular Dance Classes\n\nKids Dance Programs\n\nWomen-focused Dance Classes\n\nChoreography Services (Events, Schools, Functions)\n\nMeditation & Fitness Sessions"
+        ]
+      },
+      "acceptanceCriteria": [
+        "All listed Features & Benefits are present with icon + short copy.",
+        "All listed Services are present and clearly separated from Features & Benefits."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Social Proof section: Highlight “Experience since 2008”, happy students/parents, community trust, and wide connectivity in the Ahmednagar/Ahilyanagar region using a stats/testimonial-style layout (no need for real testimonials if none provided).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "8️⃣ Social Proof Section\n\nExperience since 2008\n\nHappy students & parents\n\nCommunity trust\n\nWide connectivity in Ahmednagar region"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Social Proof section includes at least 3 proof points including “since 2008” and “community trust”.",
+        "Section uses a visually distinct layout (stats/cards) consistent with the site theme."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Contact Us page: Provide address, primary/secondary phone numbers, both emails, click-to-call and WhatsApp buttons, and an embedded Google Map for the location: “Basement of Keshar Villa, Sadhana Society, Professor Chowk, Savedi, Ahilyanagar – 414003”. Include a quick enquiry form UI that triggers WhatsApp (prefilled message) instead of storing submissions.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2",
+          "msg-5"
+        ],
+        "quotes": [
+          "Location:\nBasement of Keshar Villa, Sadhana Society, Professor Chowk, Savedi, Ahilyanagar – 414003",
+          "Phone Numbers:\n+91 8983984999\n+91 9637139552",
+          "Emails:\ndanceuniversal.studio@gmail.com\n\nsagaralchetti@gmail.com",
+          "9️⃣ Contact & Enquiry Section\n\nEmbedded Google Map\n\nQuick enquiry form\n\nClick-to-call & WhatsApp buttons",
+          "2.simply sent as WhatsApp/phone link actions without storing data"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact page shows the full address exactly as provided.",
+        "Contact page includes tel: links for both numbers and a WhatsApp deep link for enquiries.",
+        "A Google Maps embed is present and points to the provided address via a query/embed URL.",
+        "Enquiry form submission opens WhatsApp with a message that includes user-entered fields; no backend storage is used."
+      ]
+    },
+    {
+      "id": "REQ-13",
+      "text": "Footer: Include contact info, social media icons/links for Facebook, Instagram, YouTube, LinkedIn, Telegram, Twitter (X), plus copyright notice and the line “Designed for performance & growth”. If actual social URLs are not provided, use safe placeholders that can be replaced later.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "🔚 Footer\n\nContact info\n\nSocial media icons:\n\nFacebook\n\nInstagram\n\nYouTube\n\nLinkedIn\n\nTelegram\n\nTwitter (X)\n\nCopyright notice\n\n“Designed for performance & growth”"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Footer includes all listed social icons/labels and the exact phrase “Designed for performance & growth”.",
+        "Footer displays at least one phone number and one email address.",
+        "Social links do not break the app (placeholders allowed)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "SEO & performance basics: Add semantic structure (H1/H2), meaningful page titles/meta descriptions per page, and ensure fast-loading assets (optimized images). Ensure accessibility basics: keyboard navigable, visible focus states, and descriptive link/button labels.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-2"
+        ],
+        "quotes": [
+          "Mobile-first, fast loading, SEO-optimized",
+          "SEO-ready structure",
+          "Fast performance & accessibility"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Each page has a unique, meaningful document title and a meta description.",
+        "Pages use semantic headings with a single H1 per page.",
+        "Site is keyboard navigable and has visible focus indicators."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use React + Tailwind CSS (no Next.js).",
+    "Do not store enquiries or form submissions in the backend; all enquiries must be link-based (tel:/WhatsApp).",
+    "Do not add a Gallery page/section."
+  ],
+  "nonGoals": [
+    "Internet Identity authentication.",
+    "Admin dashboard or CRM for viewing enquiries.",
+    "Real testimonials, student counts, or media assets beyond generated/placeholder visuals unless provided later.",
+    "Any backend business logic beyond the default template canister."
+  ],
+  "imageRequirements": {
+    "required": [
+      "Dance-themed hero background with dark charcoal base and neon red/purple/gold lighting accents, abstract motion streaks, no text (hero-bg.dim_1920x1080.png)",
+      "Minimal premium logo mark for “Dance Universe Institute” (stylized ‘DU’ monogram), neon-on-dark variant, no tagline (du-logo.dim_512x512.png)",
+      "Set of 20 simple neon-outline icons matching the dance styles theme, consistent stroke style on transparent background (dance-style-icons-sprite.dim_2048x2048.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [
+      "Build a modern, conversion-focused professional website for Dance Universe Institute with Home, About Us, Courses, and Contact Us pages and WhatsApp/phone CTAs."
+    ],
+    "goalsToRemove": [],
+    "preferencesToAdd": [
+      "Use English for user-facing website copy.",
+      "Prefer dark/charcoal theme with vibrant neon accents and subtle motion UI."
+    ],
+    "preferencesToRemove": [],
+    "miscToAdd": [
+      "Business contact: +91 8983984999, +91 9637139552; emails: danceuniversal.studio@gmail.com, sagaralchetti@gmail.com; address: Basement of Keshar Villa, Sadhana Society, Professor Chowk, Savedi, Ahilyanagar – 414003."
+    ],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}
